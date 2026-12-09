@@ -1,153 +1,63 @@
 <!doctype html>
-<html lang="vi">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#101827">
-<title>Mô phỏng & thống kê xúc xắc</title>
+<html lang="vi"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#101827"><title>Mô phỏng xúc xắc</title>
 <style>
-:root{color-scheme:dark;--bg:#0b1220;--panel:#121d2e;--panel2:#18263a;--line:#2a3a50;--text:#edf4ff;--muted:#9db0c8;--gold:#f4c542;--blue:#48b8ff;--green:#35d39a;--red:#ff6b79;--purple:#b18cff}
-*{box-sizing:border-box}body{margin:0;background:linear-gradient(180deg,#0b1220,#101a2b);color:var(--text);font:15px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;padding:env(safe-area-inset-top) 14px calc(24px + env(safe-area-inset-bottom))}
-main{max-width:1000px;margin:auto}.top{padding:22px 4px 14px}.top h1{font-size:23px;margin:0 0 7px}.top p{color:var(--muted);margin:0;line-height:1.5}
-.notice{border:1px solid #66552a;background:#302817;color:#f8df9b;padding:11px 13px;border-radius:12px;font-size:13px;line-height:1.45;margin:8px 0 16px}
-.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.panel{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:15px;margin-bottom:12px;min-width:0}.panel h2{font-size:16px;margin:0 0 13px}.wide{grid-column:1/-1}
-label{display:block;color:var(--muted);font-size:13px;margin:0 0 6px}input,select,button{font:inherit}input,select{width:100%;background:#0c1523;border:1px solid #34465e;color:var(--text);border-radius:10px;padding:12px;min-height:44px}
-.fields{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px}.dicefields{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin-top:10px}
-.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}button{border:0;border-radius:10px;padding:11px 14px;background:#24364d;color:var(--text);font-weight:650;min-height:42px}button.primary{background:#d5a928;color:#17130a}button.good{background:#126b54}button.danger{background:#572b38}
-.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}.stat{background:var(--panel2);padding:11px;border-radius:12px;min-width:0}.stat small{color:var(--muted);display:block;font-size:11px}.stat strong{display:block;font-size:21px;margin-top:5px;overflow-wrap:anywhere}
-.chartwrap{background:#0c1523;border-radius:12px;padding:8px;overflow:hidden}.chart{width:100%;height:auto;display:block}.legend{display:flex;gap:13px;flex-wrap:wrap;color:var(--muted);font-size:12px;margin:8px 2px 0}.dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:5px}
-.tabs{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:10px}.tabs button{padding:8px 11px;min-height:36px;font-size:13px}.tabs button.active{background:#d5a928;color:#17130a}
-.tablewrap{overflow:auto;max-height:350px}table{width:100%;border-collapse:collapse;font-size:13px;white-space:nowrap}th,td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line)}th{color:var(--muted);position:sticky;top:0;background:var(--panel)}
-.pill{display:inline-block;border-radius:20px;padding:4px 8px;font-size:11px;font-weight:700}.tai{background:#4a3420;color:#ffd36c}.xiu{background:#1b3d54;color:#8bd3ff}
-.muted{color:var(--muted);font-size:12px;line-height:1.5}.empty{text-align:center;color:var(--muted);padding:25px 8px}
-@media(max-width:560px){.grid{grid-template-columns:1fr}.wide{grid-column:auto}.fields{grid-template-columns:1fr 1fr}.stats{grid-template-columns:1fr 1fr}.top h1{font-size:21px}}
-</style>
-</head>
-<body><main>
-<header class="top"><h1>🎲 Mô phỏng & thống kê xúc xắc</h1><p>Ghi nhận kết quả, xem biểu đồ lịch sử và phân bố xác suất lý thuyết.</p></header>
-<div class="notice">Đây là công cụ mô phỏng và học xác suất độc lập. Biểu đồ chỉ mô tả dữ liệu đã nhập; xúc xắc ngẫu nhiên không thể được dự đoán chắc chắn từ các phiên trước.</div>
-<div class="grid">
-<section class="panel">
-<h2>Nhập kết quả phiên</h2>
-<div class="fields">
-<div style="grid-column:span 2"><label for="session">Mã phiên</label><input id="session" inputmode="numeric" placeholder="Ví dụ: 1001"></div>
-<div style="grid-column:span 2"><label for="range">Phạm vi biểu đồ</label><select id="range"><option value="10">10 phiên gần nhất</option><option value="20">20 phiên gần nhất</option><option value="50" selected>50 phiên gần nhất</option><option value="all">Toàn bộ lịch sử</option></select></div>
+*{box-sizing:border-box}body{margin:0;padding:16px;background:#101827;color:#f3f6fc;font:16px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}main{max-width:760px;margin:auto}
+.card{background:#1b2940;border:1px solid #34445f;border-radius:15px;padding:16px;margin:14px 0}h1{font-size:24px}p,.muted{color:#adbbcf;line-height:1.5}.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+input{width:100%;padding:12px;border:1px solid #536783;border-radius:10px;background:#101827;color:white;font-size:18px}.field{flex:1;min-width:100px}label{display:block;font-size:13px;color:#adbbcf;margin-bottom:5px}
+button{border:0;border-radius:10px;padding:13px 15px;background:#78b7ff;color:#081525;font-weight:700;font-size:15px}button.alt{background:#34445f;color:white}
+.pill{background:#263b59;padding:8px 12px;border-radius:30px}.big{font-size:27px;font-weight:800;color:#78b7ff;margin:12px 0}
+table{width:100%;border-collapse:collapse}td,th{text-align:left;padding:8px;border-bottom:1px solid #34445f}.scroll{overflow:auto;max-height:250px}
+</style></head><body><main>
+<h1>Mô phỏng và ghi nhận xúc xắc</h1>
+<p>Bản mô phỏng độc lập để thực hành nhập dữ liệu và thống kê. Không kết nối trò chơi hoặc website bên ngoài, không đưa ra dự đoán kết quả trò chơi thật.</p>
+<section class="card">
+<div class="row"><span class="pill">Phiên đang nhập: <b id="activeId">1</b></span><span class="pill">Số phiên đã lưu: <b id="count">0</b></span></div>
+<h3>Chọn mã phiên</h3>
+<div class="row">
+ <div class="field"><label for="sid">Mã phiên (có thể tự nhập)</label><input id="sid" type="number" min="1" step="1" value="1"></div>
+ <div style="align-self:end"><button class="alt" id="auto">Dùng mã tiếp theo</button></div>
 </div>
-<div class="dicefields">
-<div><label for="d1">Xúc xắc 1</label><select id="d1"></select></div><div><label for="d2">Xúc xắc 2</label><select id="d2"></select></div><div><label for="d3">Xúc xắc 3</label><select id="d3"></select></div>
+<h3>Nhập điểm 3 viên</h3>
+<div class="row">
+ <div class="field"><label for="d1">Viên 1</label><input id="d1" type="number" min="1" max="6" value="2"></div>
+ <div class="field"><label for="d2">Viên 2</label><input id="d2" type="number" min="1" max="6" value="3"></div>
+ <div class="field"><label for="d3">Viên 3</label><input id="d3" type="number" min="1" max="6" value="4"></div>
 </div>
-<div class="actions"><button class="primary" id="save">Lưu kết quả</button><button id="next">Dùng mã tiếp theo</button><button class="good" id="random">Mô phỏng ngẫu nhiên</button></div>
-<p class="muted">Mỗi mã phiên chỉ được lưu một lần. Dữ liệu được lưu trên trình duyệt của thiết bị này.</p>
+<div class="row" style="margin-top:13px"><button id="save">Lưu phiên này</button><button class="alt" id="random">Tạo lượt mô phỏng ngẫu nhiên</button></div>
+<div class="big" id="status">Chưa có kết quả mới</div>
+<p id="nextMessage" class="muted">Sau khi lưu, mã phiên sẽ tự chuyển sang số tiếp theo.</p>
 </section>
-<section class="panel">
-<h2>Tổng quan dữ liệu</h2>
-<div class="stats">
-<div class="stat"><small>Số phiên</small><strong id="count">0</strong></div>
-<div class="stat"><small>Tổng Tài*</small><strong id="tai">0</strong></div>
-<div class="stat"><small>Tổng Xỉu*</small><strong id="xiu">0</strong></div>
-<div class="stat"><small>Điểm trung bình</small><strong id="avg">—</strong></div>
-<div class="stat"><small>Tổng điểm cao nhất</small><strong id="max">—</strong></div>
-<div class="stat"><small>Tổng điểm thấp nhất</small><strong id="min">—</strong></div>
-<div class="stat"><small>Tổng 3 viên</small><strong id="sum">—</strong></div>
-<div class="stat"><small>Phiên mới nhất</small><strong id="latest">—</strong></div>
-</div>
-<p class="muted">*Phân nhóm tham khảo theo tổng điểm: 3–10 và 11–18; không phải tín hiệu đặt cược.</p>
+<section class="card"><h2>Lịch sử phiên mô phỏng</h2>
+<div class="scroll"><table><thead><tr><th>Mã phiên</th><th>Ba viên</th><th>Tổng</th><th>Nhóm</th></tr></thead><tbody id="history"><tr><td colspan="4">Chưa có dữ liệu.</td></tr></tbody></table></div>
+<p class="muted" id="summary">Chưa có dữ liệu thống kê.</p>
 </section>
-<section class="panel wide">
-<h2>Biểu đồ tổng điểm theo phiên</h2>
-<div class="chartwrap"><svg id="totalChart" class="chart" viewBox="0 0 720 260" role="img" aria-label="Biểu đồ tổng điểm theo phiên"></svg></div>
-<div class="legend"><span><i class="dot" style="background:var(--gold)"></i>Tổng điểm 3 viên</span></div>
-</section>
-<section class="panel wide">
-<h2>Biểu đồ từng viên xúc xắc</h2>
-<div class="chartwrap"><svg id="diceChart" class="chart" viewBox="0 0 720 260" role="img" aria-label="Biểu đồ từng viên xúc xắc"></svg></div>
-<div class="legend"><span><i class="dot" style="background:var(--blue)"></i>Viên 1</span><span><i class="dot" style="background:var(--green)"></i>Viên 2</span><span><i class="dot" style="background:var(--purple)"></i>Viên 3</span></div>
-</section>
-<section class="panel wide">
-<h2>Tần suất tổng điểm đã ghi nhận</h2>
-<div class="chartwrap"><svg id="freqChart" class="chart" viewBox="0 0 720 250" role="img" aria-label="Biểu đồ tần suất tổng điểm"></svg></div>
-<p class="muted">Đường nét đứt biểu thị xác suất lý thuyết khi gieo đều 3 viên xúc xắc. Tần suất thực tế có thể dao động, nhất là khi số lần ghi nhận còn ít.</p>
-</section>
-
-<section class="panel wide">
-<h2>Tham khảo thống kê lịch sử</h2>
-<div class="stats" style="margin-bottom:12px">
-<div class="stat"><small>Chuỗi nhóm hiện tại</small><strong id="streak">—</strong></div>
-<div class="stat"><small>Độ dài chuỗi</small><strong id="streakLen">—</strong></div>
-<div class="stat"><small>Mặt xúc xắc phổ biến nhất</small><strong id="commonFace">—</strong></div>
-<div class="stat"><small>Số mẫu phân tích</small><strong id="sampleN">0</strong></div>
-</div>
-<h2 style="margin-top:8px">Tần suất từng mặt xúc xắc</h2>
-<div class="chartwrap"><svg id="faceChart" class="chart" viewBox="0 0 720 230" role="img" aria-label="Tần suất từng mặt xúc xắc"></svg></div>
-<p class="muted" id="analysisNote">Chưa có đủ dữ liệu để thống kê.</p>
-<div class="notice" style="margin:10px 0 0">Chỉ mô tả dữ liệu đã ghi nhận. Chuỗi, tần suất hoặc mặt xuất hiện nhiều trong quá khứ không cho biết kết quả của lần gieo kế tiếp.</div>
-</section>
-
-<section class="panel wide">
-<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap"><h2 style="margin:0">Lịch sử kết quả</h2><div class="actions" style="margin:0"><button id="csv">Xuất CSV</button><button class="danger" id="clear">Xóa lịch sử</button></div></div>
-<div class="tablewrap" style="margin-top:10px"><table><thead><tr><th>Mã phiên</th><th>Viên 1</th><th>Viên 2</th><th>Viên 3</th><th>Tổng</th><th>Nhóm</th></tr></thead><tbody id="history"></tbody></table><div id="empty" class="empty">Chưa có dữ liệu. Hãy nhập kết quả hoặc chạy mô phỏng.</div></div>
-</section>
-</div>
-<footer class="muted" style="padding:4px 3px 18px">Mô phỏng giáo dục · Có thể xuất dữ liệu CSV để lưu trữ.</footer>
 </main>
 <script>
-const $=id=>document.getElementById(id);
-const colors=['#48b8ff','#35d39a','#b18cff'];
-let records=[];
-try{records=JSON.parse(localStorage.getItem('diceRecordsComplete')||'[]');if(!Array.isArray(records))records=[]}catch(e){records=[]}
-for(let n=1;n<=3;n++){const s=$('d'+n);for(let i=1;i<=6;i++){const o=document.createElement('option');o.value=i;o.textContent=i;s.appendChild(o)}}
-function save(){localStorage.setItem('diceRecordsComplete',JSON.stringify(records))}
-function shown(){const v=$('range').value;return v==='all'?records.slice():records.slice(-Number(v))}
-function group(total){return total<=10?'Xỉu':'Tài'}
-function nextId(){let max=0;records.forEach(r=>{const n=Number(r.id);if(Number.isFinite(n)&&n>max)max=n});return String(max+1||1)}
-function setNext(){if(!$('session').value.trim())$('session').value=nextId()}
-function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
-function addRecord(id,a,b,c){id=String(id).trim();if(!id){alert('Vui lòng nhập mã phiên.');return}if(records.some(r=>r.id===id)){alert('Mã phiên này đã tồn tại. Hãy nhập mã khác.');return}const ds=[a,b,c].map(Number);if(ds.some(x=>!Number.isInteger(x)||x<1||x>6)){alert('Mỗi viên xúc xắc phải từ 1 đến 6.');return}records.push({id,d1:ds[0],d2:ds[1],d3:ds[2],total:ds.reduce((x,y)=>x+y,0),time:new Date().toISOString()});save();$('session').value=nextId();render()}
-$('save').onclick=()=>addRecord($('session').value,$('d1').value,$('d2').value,$('d3').value);
-$('next').onclick=()=>{$('session').value=nextId()};
-$('random').onclick=()=>{const ds=[1,2,3].map(()=>Math.floor(Math.random()*6)+1);$('d1').value=ds[0];$('d2').value=ds[1];$('d3').value=ds[2];addRecord($('session').value||nextId(),...ds)};
-$('range').onchange=render;
-$('clear').onclick=()=>{if(confirm('Bạn có chắc muốn xóa toàn bộ lịch sử trên thiết bị này?')){records=[];save();$('session').value='1';render()}};
-$('csv').onclick=()=>{if(!records.length){alert('Chưa có dữ liệu để xuất.');return}const rows=[['Ma phien','Xuc xac 1','Xuc xac 2','Xuc xac 3','Tong diem','Nhom'],...records.map(r=>[r.id,r.d1,r.d2,r.d3,r.total,group(r.total)])];const csv='\ufeff'+rows.map(row=>row.map(x=>'"'+String(x).replace(/"/g,'""')+'"').join(',')).join('\n');const blob=new Blob([csv],{type:'text/csv;charset=utf-8'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='lich_su_xuc_xac.csv';a.click();URL.revokeObjectURL(a.href)};
-function svgText(x,y,t,anchor='middle',fill='#9db0c8',size=11){return `<text x="${x}" y="${y}" text-anchor="${anchor}" fill="${fill}" font-size="${size}" font-family="Arial,sans-serif">${esc(t)}</text>`}
-function lineChart(el,series,min,max,yTicks,labels){const W=720,H=260,L=42,R=14,T=18,B=35,iw=W-L-R,ih=H-T-B;let s='';yTicks.forEach(v=>{let y=T+(max-v)/(max-min)*ih;s+=`<line x1="${L}" y1="${y}" x2="${W-R}" y2="${y}" stroke="#26364b"/>`+svgText(L-8,y+4,v,'end')});const n=Math.max(1,labels.length);labels.forEach((v,i)=>{if(n<=12||i%Math.ceil(n/8)===0||i===n-1){let x=L+(n===1?iw/2:i/(n-1)*iw);s+=svgText(x,H-10,v)}});series.forEach(ser=>{let pts=ser.values.map((v,i)=>[L+(n===1?iw/2:i/(n-1)*iw),T+(max-v)/(max-min)*ih]);if(pts.length){s+=`<polyline fill="none" stroke="${ser.color}" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" points="${pts.map(p=>p.join(',')).join(' ')}"/>`;pts.forEach((p,i)=>{s+=`<circle cx="${p[0]}" cy="${p[1]}" r="3.5" fill="${ser.color}"><title>${esc(labels[i])}: ${ser.values[i]}</title></circle>`})}});$(el).innerHTML=s||svgText(W/2,H/2,'Chưa có dữ liệu')}
-function render(){const data=shown();const totals=data.map(r=>r.total);const n=records.length;$('count').textContent=n;$('tai').textContent=records.filter(r=>r.total>=11).length;$('xiu').textContent=records.filter(r=>r.total<=10).length;$('avg').textContent=n?(records.reduce((s,r)=>s+r.total,0)/n).toFixed(2):'—';$('max').textContent=n?Math.max(...records.map(r=>r.total)):'—';$('min').textContent=n?Math.min(...records.map(r=>r.total)):'—';$('sum').textContent=n?records.reduce((s,r)=>s+r.total,0):'—';$('latest').textContent=n?records[n-1].id:'—';
-const labels=data.map(r=>r.id);lineChart('totalChart',[{values:totals,color:'#f4c542'}],3,18,[3,6,9,12,15,18],labels);
-lineChart('diceChart',[1,2,3].map((k)=>({values:data.map(r=>r['d'+k]),color:colors[k-1]})),1,6,[1,2,3,4,5,6],labels);
-const counts=Array(19).fill(0);data.forEach(r=>counts[r.total]++);const W=720,H=250,L=38,R=12,T=18,B=36,iw=W-L-R,ih=H-T-B,maxCount=Math.max(1,...counts.slice(3));let svg='';
-for(let j=0;j<=4;j++){let y=T+j*ih/4;svg+=`<line x1="${L}" y1="${y}" x2="${W-R}" y2="${y}" stroke="#26364b"/>`}
-const ways={3:1,4:3,5:6,6:10,7:15,8:21,9:25,10:27,11:27,12:25,13:21,14:15,15:10,16:6,17:3,18:1};
-for(let t=3;t<=18;t++){let x=L+(t-3)/15*iw;let bw=iw/16*.62;let h=counts[t]/maxCount*ih;svg+=`<rect x="${x-bw/2}" y="${T+ih-h}" width="${bw}" height="${h}" rx="3" fill="#48b8ff" opacity=".82"><title>Tổng ${t}: ${counts[t]} lần</title></rect>`;svg+=svgText(x,H-10,t);let expected=ways[t]/216;let eh=expected*ih*3.4;svg+=`<line x1="${x-bw/2}" y1="${T+ih-eh}" x2="${x+bw/2}" y2="${T+ih-eh}" stroke="#f4c542" stroke-width="2" stroke-dasharray="3 3"/>`}
-$('freqChart').innerHTML=svg||svgText(W/2,H/2,'Chưa có dữ liệu');
-
-// Thống kê mô tả trên cùng phạm vi phiên đang chọn.
-$('sampleN').textContent=data.length;
-const faces=Array(7).fill(0);
-data.forEach(r=>{faces[r.d1]++;faces[r.d2]++;faces[r.d3]++});
-const maxFace=Math.max(...faces.slice(1));
-$('commonFace').textContent=data.length?faces.slice(1).map((v,i)=>({v,face:i+1})).filter(x=>x.v===maxFace).map(x=>x.face).join(', '):'—';
-let currentGroup='—', streakLen=0;
-if(data.length){
-  currentGroup=group(data[data.length-1].total);
-  for(let i=data.length-1;i>=0;i--){if(group(data[i].total)===currentGroup)streakLen++;else break;}
+const $=id=>document.getElementById(id);let rows=[];
+try{rows=JSON.parse(localStorage.getItem('diceRecordsV3')||'[]');if(!Array.isArray(rows))rows=[];}catch(e){rows=[];}
+function next(){return rows.reduce((m,r)=>Math.max(m,Number(r.id)||0),0)+1}
+function group(s){return s>=11?'Tài':'Xỉu'}
+function render(){
+ const n=next();$('activeId').textContent=$('sid').value||n;$('count').textContent=rows.length;
+ $('history').innerHTML=rows.length?rows.slice().sort((a,b)=>b.id-a.id).map(r=>`<tr><td>${r.id}</td><td>${r.d.join('–')}</td><td>${r.sum}</td><td>${group(r.sum)}</td></tr>`).join(''):'<tr><td colspan="4">Chưa có dữ liệu.</td></tr>';
+ let t=rows.filter(r=>r.sum>=11).length,x=rows.length-t;
+ $('summary').textContent=rows.length?`Đã lưu ${rows.length} phiên · Tài: ${t} · Xỉu: ${x} · Điểm trung bình: ${(rows.reduce((a,r)=>a+r.sum,0)/rows.length).toFixed(2)}`:'Chưa có dữ liệu thống kê.';
 }
-$('streak').textContent=currentGroup;
-$('streakLen').textContent=data.length?streakLen:'—';
-const fw=720,fh=230,fl=38,fr=12,ft=16,fb=34,fiw=fw-fl-fr,fih=fh-ft-fb,fmax=Math.max(1,...faces.slice(1));
-let fs='';
-for(let j=0;j<=4;j++){let y=ft+j*fih/4;fs+=`<line x1="${fl}" y1="${y}" x2="${fw-fr}" y2="${y}" stroke="#26364b"/>`;}
-for(let f=1;f<=6;f++){
- let x=fl+(f-.5)*fiw/6,bw=fiw/6*.55,h=faces[f]/fmax*fih;
- fs+=`<rect x="${x-bw/2}" y="${ft+fih-h}" width="${bw}" height="${h}" rx="4" fill="${colors[(f-1)%3]}" opacity=".88"><title>Mặt ${f}: ${faces[f]} lần</title></rect>`;
- fs+=svgText(x,fh-10,f);
- fs+=svgText(x,Math.max(ft+12,ft+fih-h-6),faces[f],'middle','#edf4ff',10);
+function save(d,id){
+ if(!d.every(v=>Number.isInteger(v)&&v>=1&&v<=6)){alert('Mỗi viên phải là số nguyên từ 1 đến 6.');return}
+ id=Number(id);if(!Number.isSafeInteger(id)||id<1){alert('Mã phiên phải là số nguyên dương.');return}
+ if(rows.some(r=>Number(r.id)===id)){alert('Mã phiên đã tồn tại. Hãy nhập mã khác hoặc chọn Dùng mã tiếp theo.');return}
+ const sum=d.reduce((a,b)=>a+b,0);rows.push({id,d,sum});localStorage.setItem('diceRecordsV3',JSON.stringify(rows));
+ $('status').textContent=`Đã lưu phiên ${id}: ${d.join(' – ')} = ${sum} (${group(sum)})`;
+ const following=next();$('sid').value=following;$('activeId').textContent=following;
+ $('nextMessage').textContent=`Đã tự chuyển sang phiên ${following}. Bạn có thể giữ mã này hoặc tự nhập mã khác.`;
+ render();$('activeId').textContent=following;
 }
-$('faceChart').innerHTML=fs;
-$('analysisNote').textContent=data.length
- ? `Trong ${data.length} phiên đang hiển thị có ${data.length*3} mặt xúc xắc được ghi nhận. Các số liệu phản ánh riêng mẫu lịch sử này; chúng không phải tín hiệu dự đoán phiên sau.`
- : 'Chưa có dữ liệu để thống kê.';
-
-$('history').innerHTML=records.slice().reverse().map(r=>`<tr><td>${esc(r.id)}</td><td>${r.d1}</td><td>${r.d2}</td><td>${r.d3}</td><td><b>${r.total}</b></td><td><span class="pill ${r.total>=11?'tai':'xiu'}">${group(r.total)}</span></td></tr>`).join('');$('empty').style.display=n?'none':'block';
-}
-setNext();render();
+$('auto').onclick=()=>{$('sid').value=next();$('activeId').textContent=next();};
+$('save').onclick=()=>save([+$('d1').value,+$('d2').value,+$('d3').value],$('sid').value);
+$('random').onclick=()=>{let d=[1,2,3].map(()=>1+Math.floor(Math.random()*6));$('d1').value=d[0];$('d2').value=d[1];$('d3').value=d[2];save(d,next());};
+$('sid').addEventListener('input',()=>$('activeId').textContent=$('sid').value||next());
+render();$('sid').value=next();$('activeId').textContent=next();
 </script></body></html>
